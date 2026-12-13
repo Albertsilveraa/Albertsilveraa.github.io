@@ -2,7 +2,6 @@
 titulo: "Una nota de prueba con un título deliberadamente muy largo para comprobar que se parte en varias líneas sin desbordar la pantalla del celular"
 fecha: 2026-12-10
 descripcion: "Nota de prueba para revisar estilos."
-borrador: true
 ---
 
 Párrafo de apertura con un [enlace de ejemplo](https://example.com) dentro del texto.

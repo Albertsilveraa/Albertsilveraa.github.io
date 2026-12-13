@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
-const html = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
+const html = (p) => readFileSync(new URL(`../dist-test/${p}`, import.meta.url), 'utf8');
 const cssDe = (h) =>
   [...h.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => html(m[1].slice(1))).join('') + h;
 
@@ -17,7 +17,7 @@ test('portada: idioma, nombre, presentación y lista de notas', () => {
 
 test('los borradores no se publican', () => {
   assert.doesNotMatch(html('index.html'), /Borrador de prueba/);
-  assert.equal(existsSync(new URL('../dist/notas/borrador-de-prueba/index.html', import.meta.url)), false);
+  assert.equal(existsSync(new URL('../dist-test/notas/borrador-de-prueba/index.html', import.meta.url)), false);
 });
 
 test('la paleta Pizarra está en el CSS y no hay scripts', () => {
@@ -43,13 +43,19 @@ test('sobre mí existe', () => {
 test('RSS: solo notas publicadas, también sin descripción', () => {
   const x = html('rss.xml');
   assert.match(x, /<title>Bienvenida<\/title>/);
-  assert.doesNotMatch(x, /Nota de prueba para revisar estilos\./);
+  assert.match(x, /Nota de prueba para revisar estilos\./);
   assert.doesNotMatch(x, /Borrador de prueba/);
 });
 
 test('contenido ancho no desborda la página', () => {
-  const h = html('notas/bienvenida/index.html');
+  const h = html('notas/prueba-de-formato/index.html');
   const css = cssDe(h);
-  assert.match(css, /pre[^{]*\{[^}]*overflow-x:\s*auto/);
-  assert.match(css, /overflow-wrap:\s*(anywhere|break-word)/);
+  assert.match(css, /\.prosa pre\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /\.prosa table\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /\.nota-cabecera h1\{[^}]*overflow-wrap:\s*anywhere/);
+});
+
+test('una nota en subcarpeta tiene su página y su enlace', () => {
+  assert.match(html('index.html'), /href="\/notas\/2027\/nota-anidada\/"/);
+  assert.match(html('notas/2027/nota-anidada/index.html'), /<h1[^>]*>Nota anidada<\/h1>/);
 });
