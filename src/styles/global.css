@@ -131,3 +131,120 @@ a:focus-visible {
   font-size: 0.8125rem;
   color: var(--secundario);
 }
+
+/* Página de nota */
+.nota {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.nota-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nota-cabecera h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.prosa > * {
+  margin-block: 0;
+}
+
+.prosa > * + * {
+  margin-top: 1.25rem;
+}
+
+.prosa h2,
+.prosa h3 {
+  margin-top: 2.25rem;
+  line-height: 1.25;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.prosa h2 {
+  font-size: 1.5rem;
+}
+
+.prosa h3 {
+  font-size: 1.25rem;
+}
+
+.prosa p,
+.prosa li {
+  overflow-wrap: break-word;
+}
+
+.prosa ul,
+.prosa ol {
+  padding-left: 1.5rem;
+}
+
+.prosa li + li {
+  margin-top: 0.375rem;
+}
+
+.prosa blockquote {
+  margin-inline: 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--acento);
+  font-style: italic;
+  color: var(--secundario);
+}
+
+.prosa pre {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prosa code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prosa pre code {
+  font-size: inherit;
+}
+
+.prosa table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prosa th,
+.prosa td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prosa img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prosa hr {
+  border: 0;
+  border-top: 1px solid var(--linea);
+}

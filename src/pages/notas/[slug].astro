@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fechaLarga, notasPublicadas } from '../../lib/notas';
+
+export const getStaticPaths = (async () => {
+  const notas = await notasPublicadas();
+  return notas.map((nota) => ({ params: { slug: nota.id }, props: { nota } }));
+}) satisfies GetStaticPaths;
+
+const { nota } = Astro.props;
+const { Content } = await render(nota);
+---
+
+<Base titulo={nota.data.titulo} descripcion={nota.data.descripcion}>
+  <article class="nota">
+    <header class="nota-cabecera">
+      <h1>{nota.data.titulo}</h1>
+      <time class="fecha" datetime={nota.data.fecha.toISOString().slice(0, 10)}>
+        {fechaLarga(nota.data.fecha)}
+      </time>
+    </header>
+    <div class="prosa">
+      <Content />
+    </div>
+  </article>
+</Base>

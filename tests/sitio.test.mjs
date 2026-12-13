@@ -28,3 +28,28 @@ test('la paleta Pizarra está en el CSS y no hay scripts', () => {
     assert.match(css, new RegExp(c, 'i'));
   }
 });
+
+test('página de nota: título, fecha y contenido', () => {
+  const h = html('notas/bienvenida/index.html');
+  assert.match(h, /<h1[^>]*>Bienvenida<\/h1>/);
+  assert.match(h, /12 de diciembre de 2026/);
+  assert.match(h, /<title>Bienvenida · Albert Jesús De la Cruz Silvera<\/title>/);
+});
+
+test('sobre mí existe', () => {
+  assert.match(html('sobre-mi/index.html'), /<h1[^>]*>Sobre mí<\/h1>/);
+});
+
+test('RSS: solo notas publicadas, también sin descripción', () => {
+  const x = html('rss.xml');
+  assert.match(x, /<title>Bienvenida<\/title>/);
+  assert.doesNotMatch(x, /Nota de prueba para revisar estilos\./);
+  assert.doesNotMatch(x, /Borrador de prueba/);
+});
+
+test('contenido ancho no desborda la página', () => {
+  const h = html('notas/bienvenida/index.html');
+  const css = cssDe(h);
+  assert.match(css, /pre[^{]*\{[^}]*overflow-x:\s*auto/);
+  assert.match(css, /overflow-wrap:\s*(anywhere|break-word)/);
+});

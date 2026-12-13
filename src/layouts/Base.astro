@@ -21,6 +21,7 @@ const tituloPagina = titulo ? `${titulo} · ${AUTOR}` : AUTOR;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloPagina}</title>
     <meta name="description" content={descripcion} />
+    <link rel="alternate" type="application/rss+xml" title={AUTOR} href="/rss.xml" />
   </head>
   <body>
     <div class="pagina">
