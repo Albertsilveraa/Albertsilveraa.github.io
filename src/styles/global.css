@@ -240,8 +240,23 @@ a:focus-visible {
 }
 
 .prosa img {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin: 2rem auto 0;
+  border: 1px solid var(--linea);
+}
+
+/* Pie de imagen: una línea en cursiva justo debajo de la imagen. */
+.prosa img + em {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-style: normal;
+  line-height: 1.4;
+  color: var(--secundario);
+  text-align: center;
 }
 
 .prosa hr {

@@ -59,3 +59,17 @@ test('una nota en subcarpeta tiene su página y su enlace', () => {
   assert.match(html('index.html'), /href="\/notas\/2027\/nota-anidada\/"/);
   assert.match(html('notas/2027/nota-anidada/index.html'), /<h1[^>]*>Nota anidada<\/h1>/);
 });
+
+test('las imágenes de una nota se publican optimizadas, con texto alternativo y pie', () => {
+  const h = html('notas/con-imagen/index.html');
+  const img = h.match(/<img[^>]*>/)?.[0] ?? '';
+  assert.match(img, /alt="Gráfico de prueba"/);
+  const src = img.match(/src="(\/_astro\/[^"]+\.webp)"/)?.[1];
+  assert.ok(src, `la imagen debería servirse como .webp desde /_astro/: ${img}`);
+  assert.ok(existsSync(new URL(`../dist-test${src}`, import.meta.url)));
+  assert.match(img, /width="\d+"/);
+  assert.match(img, /loading="lazy"/);
+  const css = cssDe(h);
+  assert.match(css, /\.prosa img\s*\+\s*em\s*\{[^}]*display:\s*block/);
+  assert.match(css, /\.prosa img\s*\{[^}]*max-width:\s*100%/);
+});

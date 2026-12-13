@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Cambiar por el dominio real cuando esté definido.
+// Dirección pública del sitio. Cambiar por el dominio propio cuando exista.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://albertsilveraa.github.io',
   markdown: { shikiConfig: { theme: 'github-light' } },
 });

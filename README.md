@@ -26,6 +26,26 @@ Aquí va el texto.
 
 La presentación personal se edita en `src/pages/sobre-mi.astro`.
 
+## Imágenes y archivos
+
+Guarda la imagen junto a las notas, en `src/content/notas/imagenes/`, y ponla en el texto así:
+
+```markdown
+![Descripción de lo que muestra la imagen](./imagenes/mi-grafico.png)
+*Figura 1. El pie de imagen va en la línea siguiente, entre asteriscos.*
+```
+
+- El texto entre corchetes describe la imagen para quien no puede verla; no lo dejes vacío.
+- El pie es opcional. Tiene que ir pegado a la imagen, sin línea en blanco en medio.
+- Puedes subir la imagen grande (PNG o JPG): al publicar se convierte sola a un formato liviano y nunca se sale de la columna.
+- Si la nota está en una subcarpeta, la ruta cambia: desde `src/content/notas/2027/` sería `../imagenes/mi-grafico.png`.
+
+Para adjuntar un PDF u otro archivo (un informe, datos de una investigación), guárdalo en `public/archivos/` y enlázalo así:
+
+```markdown
+[Descargar el informe completo (PDF)](/archivos/mi-informe.pdf)
+```
+
 ## Verla en tu computadora
 
 ```bash
@@ -45,15 +65,23 @@ Las pruebas usan notas de ejemplo propias (`tests/fixtures/notas/`), así que no
 
 ## Publicar
 
-El sitio se publica solo cada vez que se suben cambios al repositorio:
+El sitio vive en GitHub Pages y se publica solo: cada vez que subes cambios a la rama `main`, GitHub lo reconstruye (archivo `.github/workflows/publicar.yml`) y en un par de minutos está en línea.
 
-1. Sube el proyecto a un repositorio de GitHub.
-2. En Cloudflare Pages, crea un proyecto conectado a ese repositorio, con comando de construcción `npm run build` y carpeta de salida `dist`.
-3. Conecta tu dominio en Cloudflare Pages.
+```bash
+git add .
+git commit -m "nota: el título de la nota"
+git push
+```
 
-El sitio necesita Node 22.23.4 o superior. El archivo `.nvmrc` le indica a Cloudflare Pages que use Node 24.
+Dirección actual: `https://albertsilveraa.github.io`.
 
-Pendiente: definir el dominio y cambiar `site` en `astro.config.mjs` (hoy dice `https://example.com`). Ese valor se usa en los enlaces del feed RSS.
+Para usar un dominio propio:
+
+1. En GitHub, en el repositorio: Settings → Pages → Custom domain, escribe el dominio.
+2. En el proveedor del dominio, apunta el dominio a GitHub como indica esa misma pantalla.
+3. Cambia `site` en `astro.config.mjs` por el dominio nuevo. Ese valor se usa en los enlaces del feed RSS.
+
+El sitio necesita Node 22.23.4 o superior; al publicar se usa Node 24.
 
 ## Diseño
 
