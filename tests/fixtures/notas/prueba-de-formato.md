@@ -20,3 +20,11 @@ const x = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 | Uno | Dos | Tres | Cuatro | Cinco | Seis | Siete | Ocho |
 |---|---|---|---|---|---|---|---|
 | columna uno | columna dos | columna tres | columna cuatro | columna cinco | columna seis | columna siete | columna ocho |
+
+## Segunda sección, con tildes y más
+
+Texto de la segunda sección.
+
+### Un apartado menor
+
+Texto del apartado.

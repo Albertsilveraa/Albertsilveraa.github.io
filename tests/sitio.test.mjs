@@ -73,3 +73,20 @@ test('las imágenes de una nota se publican optimizadas, con texto alternativo y
   assert.match(css, /\.prosa img\s*\+\s*em\s*\{[^}]*display:\s*block/);
   assert.match(css, /\.prosa img\s*\{[^}]*max-width:\s*100%/);
 });
+
+test('una nota con varias secciones tiene índice que enlaza a cada una', () => {
+  const h = html('notas/prueba-de-formato/index.html');
+  const indice = h.match(/<nav class="indice"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.match(indice, /aria-label="Contenido"/);
+  const enlaces = [...indice.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(enlaces.length, 2, 'solo las secciones principales (##)');
+  for (const id of enlaces) assert.match(h, new RegExp(`<h2 id="${id}"`));
+  assert.match(indice, /Segunda sección, con tildes y más/);
+  const css = cssDe(h);
+  assert.match(css, /@media[^{]*(min-width:\s*78rem|width\s*>=\s*78rem)[^{]*\{[\s\S]*\.indice\s*\{[^}]*position:\s*absolute/);
+  assert.match(css, /\.indice-lista\s*\{[^}]*position:\s*sticky/);
+});
+
+test('una nota sin secciones no muestra índice', () => {
+  assert.doesNotMatch(html('notas/bienvenida/index.html'), /class="indice"/);
+});

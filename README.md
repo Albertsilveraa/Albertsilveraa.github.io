@@ -24,6 +24,8 @@ Aquí va el texto.
 - `descripcion` es opcional; se usa en buscadores y en el feed RSS.
 - Con `borrador: true` la nota no se publica: no aparece en la portada, ni en el RSS, ni tiene página.
 
+- Si la nota tiene dos o más secciones (líneas que empiezan con `## `), aparece sola un índice "Contenido": al margen izquierdo en pantallas anchas y bajo el título en el celular.
+
 La presentación personal se edita en `src/pages/sobre-mi.astro`.
 
 ## Imágenes y archivos

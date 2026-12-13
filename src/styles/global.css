@@ -263,3 +263,70 @@ a:focus-visible {
   border: 0;
   border-top: 1px solid var(--linea);
 }
+
+/* Índice de la nota. En pantallas angostas va bajo el título; en anchas,
+   al margen izquierdo y acompaña la lectura. */
+.nota {
+  position: relative;
+}
+
+.indice {
+  padding: 1rem 0;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.indice-titulo {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--secundario);
+}
+
+.indice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.indice a {
+  color: var(--secundario);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+  color: var(--acento);
+}
+
+.prosa h2 {
+  scroll-margin-top: 1.5rem;
+}
+
+@media (min-width: 78rem) {
+  .indice {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 3rem);
+    width: 13rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .indice-lista {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+}

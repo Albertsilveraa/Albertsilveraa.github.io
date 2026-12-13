@@ -10,7 +10,9 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { nota } = Astro.props;
-const { Content } = await render(nota);
+const { Content, headings } = await render(nota);
+// Índice: solo las secciones principales (##), y solo si hay al menos dos.
+const secciones = headings.filter((h) => h.depth === 2);
 ---
 
 <Base titulo={nota.data.titulo} descripcion={nota.data.descripcion}>
@@ -21,6 +23,22 @@ const { Content } = await render(nota);
         {fechaLarga(nota.data.fecha)}
       </time>
     </header>
+    {
+      secciones.length >= 2 && (
+        <nav class="indice" aria-label="Contenido">
+          <div class="indice-lista">
+            <p class="indice-titulo">Contenido</p>
+            <ol>
+              {secciones.map((s) => (
+                <li>
+                  <a href={`#${s.slug}`}>{s.text}</a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      )
+    }
     <div class="prosa">
       <Content />
     </div>
