@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import { AUTOR, PRESENTACION } from '../lib/notas';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = PRESENTACION } = Astro.props;
+const tituloPagina = titulo ? `${titulo} · ${AUTOR}` : AUTOR;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloPagina}</title>
+    <meta name="description" content={descripcion} />
+  </head>
+  <body>
+    <div class="pagina">
+      <header class="cabecera">
+        <a class="nombre" href="/">{AUTOR}</a>
+        <nav aria-label="Principal">
+          <a href="/">Notas</a>
+          <a href="/sobre-mi/">Sobre mí</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="pie">© {new Date().getFullYear()} {AUTOR}</footer>
+    </div>
+  </body>
+</html>

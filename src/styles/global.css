@@ -1,0 +1,133 @@
+/* Paleta Pizarra. Una columna de lectura, tipografía serif, sin adornos. */
+:root {
+  --fondo: #F5F6F7;
+  --texto: #1B2430;
+  --secundario: #5A6472;
+  --acento: #0F6B6B;
+  --linea: #D9DDE2;
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--acento);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.pagina {
+  max-width: calc(65ch + 2rem);
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cabecera .nombre {
+  color: var(--texto);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cabecera nav {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+}
+
+.cabecera nav a {
+  color: var(--secundario);
+  text-decoration: none;
+}
+
+.cabecera nav a:hover {
+  color: var(--acento);
+}
+
+.presentacion {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.lista-notas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lista-notas li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.lista-notas a {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.fecha {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--secundario);
+}
+
+.vacio {
+  margin: 0;
+  color: var(--secundario);
+}
+
+.pie {
+  padding-top: 1rem;
+  border-top: 1px solid var(--linea);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--secundario);
+}

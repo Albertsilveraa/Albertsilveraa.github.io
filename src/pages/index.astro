@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRESENTACION, fechaLarga, notasPublicadas } from '../lib/notas';
+
+const notas = await notasPublicadas();
+---
+
+<Base>
+  <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+    <p class="presentacion">{PRESENTACION}</p>
+    {
+      notas.length === 0 ? (
+        <p class="vacio">Aún no hay notas.</p>
+      ) : (
+        <ul class="lista-notas">
+          {notas.map((nota) => (
+            <li>
+              <time class="fecha" datetime={nota.data.fecha.toISOString().slice(0, 10)}>
+                {fechaLarga(nota.data.fecha)}
+              </time>
+              <a href={`/notas/${nota.id}/`}>{nota.data.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>
